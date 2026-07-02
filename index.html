@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tic-tac-toe // terminal edition</title>
+  <meta name="description" content="A clean, dark-themed Tic Tac Toe game with Player vs Player and an unbeatable Player vs Computer mode." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="scanline-overlay" aria-hidden="true"></div>
+
+  <main class="app">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-prompt">$</span>
+        <h1 class="brand-title">tic-tac-toe<span class="brand-cursor">_</span></h1>
+      </div>
+      <p class="brand-sub">a two-player classic, compiled for the browser</p>
+    </header>
+
+    <!-- Mode switcher -->
+    <div class="mode-switch" role="tablist" aria-label="Game mode">
+      <button class="mode-btn is-active" data-mode="pvp" role="tab" aria-selected="true">
+        <span class="mode-index">01</span> Player vs Player
+      </button>
+      <button class="mode-btn" data-mode="pvc" role="tab" aria-selected="false">
+        <span class="mode-index">02</span> Player vs CPU
+      </button>
+    </div>
+
+    <!-- Scoreboard -->
+    <section class="scoreboard" aria-label="Scoreboard">
+      <div class="score-card score-x is-active">
+        <span class="score-label" data-label-x>Player X</span>
+        <span class="score-value" id="scoreX">0</span>
+      </div>
+      <div class="score-card score-draw">
+        <span class="score-label">Draws</span>
+        <span class="score-value" id="scoreDraw">0</span>
+      </div>
+      <div class="score-card score-o">
+        <span class="score-label" data-label-o>Player O</span>
+        <span class="score-value" id="scoreO">0</span>
+      </div>
+    </section>
+
+    <!-- Status line -->
+    <div class="status-bar">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">Player X's turn</span>
+    </div>
+
+    <!-- Board -->
+    <div class="board-wrap">
+      <div class="board" id="board" role="grid" aria-label="Tic tac toe board">
+        <!-- 9 cells injected by JS -->
+      </div>
+      <svg class="win-line" id="winLine" viewBox="0 0 300 300" aria-hidden="true">
+        <line id="winLineEl" x1="0" y1="0" x2="0" y2="0" />
+      </svg>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button class="btn btn-primary" id="resetRound">
+        <span class="mode-index">↻</span> New Round
+      </button>
+      <button class="btn btn-ghost" id="resetScore">Reset Score</button>
+    </div>
+
+    <footer class="app-footer">
+      <p>built with vanilla JS &mdash; no frameworks, no dependencies</p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
